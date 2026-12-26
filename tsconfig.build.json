@@ -1,0 +1,20 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": false,
+		"rootDir": "src",
+		"outDir": "dist",
+		"declarationMap": false
+	},
+	"include": [
+		"src/index.ts",
+		"src/components/liquid-glass/**/*.ts",
+		"src/components/liquid-glass/**/*.tsx",
+		"src/global.d.ts"
+	],
+	"exclude": [
+		"src/**/*.test.ts",
+		"src/**/*.test.tsx",
+		"src/**/__tests__/**"
+	]
+}

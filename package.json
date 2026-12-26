@@ -1,0 +1,88 @@
+{
+	"name": "@rawr-labs/liquid-glass",
+	"version": "0.3.3",
+	"description": "Framework-agnostic visual components with thin Astro and React wrappers.",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@12.26.0",
+	"private": false,
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rawr-labs/liquid-glass.git"
+	},
+	"bugs": {
+		"url": "https://github.com/rawr-labs/liquid-glass/issues"
+	},
+	"homepage": "https://www.npmjs.com/package/@rawr-labs/liquid-glass",
+	"sideEffects": [
+		"**/*.css",
+		"dist/components/liquid-glass/index.js",
+		"dist/components/liquid-glass/core/define-element.js",
+		"dist/components/liquid-glass/react/*.js",
+		"dist/components/liquid-glass/astro/*.astro"
+	],
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./liquid-glass": {
+			"types": "./dist/components/liquid-glass/index.d.ts",
+			"default": "./dist/components/liquid-glass/index.js"
+		},
+		"./astro": {
+			"types": "./dist/components/liquid-glass/astro/index.d.ts",
+			"default": "./dist/components/liquid-glass/astro/index.js"
+		},
+		"./react": {
+			"types": "./dist/components/liquid-glass/react/index.d.ts",
+			"default": "./dist/components/liquid-glass/react/index.js"
+		},
+		"./styles.css": "./dist/components/liquid-glass/core/liquid-glass.css"
+	},
+	"scripts": {
+		"dev": "astro dev --host 127.0.0.1",
+		"build": "node scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node scripts/copy-static.mjs",
+		"site:build": "astro build",
+		"typecheck": "tsc --noEmit && astro sync && node scripts/site-diagnostics.ts && tsc --noEmit --runExternalCode -p tsconfig.site.json",
+		"test": "vitest run",
+		"prepack": "pnpm run build"
+	},
+	"peerDependencies": {
+		"astro": ">=5 <8",
+		"react": ">=18 <20"
+	},
+	"peerDependenciesMeta": {
+		"astro": {
+			"optional": true
+		},
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@astrojs/astro2tsx": "0.1.6",
+		"@astrojs/react": "7.1.10",
+		"@astrojs/ts-content-mapper": "0.2.1",
+		"@lucide/astro": "1.94.0",
+		"@tailwindcss/vite": "4.3.5",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
+		"astro": "7.5.2",
+		"jsdom": "31.3.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"tailwindcss": "4.3.5",
+		"typescript": "7.1.2",
+		"vite": "8.4.4",
+		"vitest": "5.1.2",
+		"zod": "4.6.7"
+	}
+}

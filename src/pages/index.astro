@@ -1,0 +1,54 @@
+---
+import Header from "../components/site/Header.astro";
+import { LiquidGlassSurface } from "@rawr-labs/liquid-glass/astro";
+import { version } from "../../package.json";
+import "../styles/global.css";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Explore Liquid Glass: visual components that bend the background while keeping your content sharp. Built for Astro, React, and the web." />
+		<title>Rawr Labs Visual Components</title>
+	</head>
+	<body>
+		<div class="docs-shell">
+			<Header />
+			<main id="main" class="mx-auto max-w-7xl px-6 pb-20">
+				<section aria-labelledby="page-heading" class="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+					<div class="min-w-0">
+						<div class="mb-7 flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-white/50">
+							<span>Visual Components</span><span aria-hidden="true">/</span><span>Liquid Glass</span>
+							<span class="rounded-full border border-white/20 px-3 py-1 font-mono tracking-normal">v{version}</span>
+						</div>
+						<h1 id="page-heading" class="text-6xl font-semibold tracking-tighter sm:text-8xl">Clarity.<br /><span class="text-white/50">With a twist.</span></h1>
+						<p class="mt-7 max-w-xl text-lg leading-8 text-white/60">Meet Liquid Glass. A surface that bends the background while keeping your content sharp. Try the effect, tune the details, then take the code with you.</p>
+						<div class="mt-9 flex flex-wrap items-center gap-4">
+							<a href="/components/#playground" class="focus-ring inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-medium text-black transition hover:bg-primary/90">Try the playground ↗</a>
+							<a href="https://www.npmjs.com/package/@rawr-labs/liquid-glass" class="focus-ring inline-flex min-h-12 items-center rounded-sm px-2 text-sm text-white/70 hover:text-white">View package ↗</a>
+						</div>
+					</div>
+					<div class="relative min-h-112 min-w-0 overflow-hidden rounded-3xl border border-white/15 bg-neutral-900 sm:min-h-128" aria-label="Liquid Glass preview">
+						<div class="absolute inset-0 grid content-center gap-3 px-6 text-5xl font-black leading-none tracking-tighter text-white/80 sm:text-7xl" aria-hidden="true">
+							<span>FORM</span><span>FOLLOWS</span><span>FEELING.</span>
+						</div>
+						<div class="absolute inset-x-5 top-6 h-18 overflow-hidden rounded-full">
+							<LiquidGlassSurface id="home-nav-glass" class="absolute inset-0" radius="capsule" bezel={1} fillRefraction interiorLens="fisheye" frosted={4} frostedTint="black" />
+							<div class="relative z-10 flex h-full items-center justify-between px-5 text-white"><strong>Rawr Labs</strong><span class="hidden text-sm text-white/70 sm:inline">Liquid Glass</span></div>
+						</div>
+						<div class="absolute bottom-6 left-6 size-24 overflow-hidden rounded-full">
+							<LiquidGlassSurface id="home-button-glass" class="absolute inset-0" shape="circle" radius={10} bezel={2} fillRefraction interiorLens="fisheye" frosted={3} frostedTint="black" />
+							<div class="relative z-10 grid size-full place-items-center text-sm font-medium">Core</div>
+						</div>
+					</div>
+				</section>
+				<section aria-labelledby="install-heading" class="flex flex-col justify-between gap-5 rounded-2xl border border-white/15 p-6 sm:flex-row sm:items-center">
+					<div><h2 id="install-heading" class="text-sm font-medium">Start with one package.</h2><p class="mt-2 text-sm text-white/50">Web component core. Astro &amp; React wrappers.</p></div>
+					<pre tabindex="0" aria-label="Installation command" class="focus-ring min-w-0 overflow-x-auto text-sm leading-7"><code>pnpm add @rawr-labs/liquid-glass</code></pre>
+				</section>
+			</main>
+			<footer class="border-t border-white/10 px-6 py-8"><div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 text-sm text-white/50"><a href="/" class="focus-ring">Rawr Labs</a><a href="https://www.npmjs.com/package/@rawr-labs/liquid-glass#readme" class="focus-ring hover:text-white">Package documentation ↗</a></div></footer>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,54 @@
+liquid-glass-surface {
+	position: absolute;
+	inset: 0;
+	display: block;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: var(--liquid-glass-radius, 0px);
+	pointer-events: none;
+}
+
+liquid-glass-surface .liquid-glass {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: var(--liquid-glass-radius);
+	pointer-events: none;
+}
+
+liquid-glass-surface .liquid-glass[data-liquid-glass-fallback="true"] {
+	border: 0.5px solid rgb(64 68 72 / 35%);
+	backdrop-filter: blur(var(--liquid-glass-frosted-blur))
+		saturate(var(--liquid-glass-frosted-saturate));
+	-webkit-backdrop-filter: blur(var(--liquid-glass-frosted-blur))
+		saturate(var(--liquid-glass-frosted-saturate));
+}
+
+liquid-glass-surface .liquid-glass__tint {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	z-index: 1;
+	background: rgb(
+		var(--liquid-glass-frosted-tint) / var(--liquid-glass-frosted-alpha)
+	);
+}
+
+liquid-glass-surface .liquid-glass__svg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+@supports not (
+	(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+	liquid-glass-surface .liquid-glass__tint {
+		background: rgb(18 18 18 / 86%);
+	}
+}

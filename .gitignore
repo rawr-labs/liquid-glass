@@ -1,0 +1,13 @@
+node_modules
+dist
+site-dist
+.astro
+.vite
+coverage
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+!*env.example
+.agents

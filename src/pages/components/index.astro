@@ -1,0 +1,64 @@
+---
+import Header from "../../components/site/Header.astro";
+import ComponentDemo from "../../components/site/ComponentDemo.astro";
+import { version } from "../../../package.json";
+import "../../styles/global.css";
+
+const components = [{ href: "#liquid-glass", label: "Liquid Glass" }];
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Experiment with Liquid Glass surfaces and copy live examples for HTML, CSS, Tailwind, TypeScript, Astro, and React." />
+		<title>Components | Rawr Labs Visual Components</title>
+	</head>
+	<body>
+		<div class="docs-shell">
+			<Header />
+			<main id="main" class="mx-auto grid max-w-7xl gap-10 px-6 pb-24 pt-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:pt-16">
+				<aside class="lg:sticky lg:top-8 lg:self-start">
+					<nav aria-label="Visual components" class="border-b border-white/10 pb-6 lg:border-b-0 lg:border-r lg:pr-6">
+						<p class="mb-4 text-xs uppercase tracking-widest text-white/50">Components</p>
+						<ul>{components.map((component) => (
+							<li><a href={component.href} class="focus-ring block rounded-lg bg-white/5 px-3 py-3 text-sm font-medium text-white transition hover:bg-white/10">{component.label}</a></li>
+						))}</ul>
+					</nav>
+				</aside>
+				<article id="liquid-glass" class="min-w-0 scroll-mt-8">
+					<header class="mb-10">
+						<div class="mb-6 flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-white/50"><span>Visual Components</span><span aria-hidden="true">/</span><span>Liquid Glass</span><span class="rounded-full border border-white/20 px-3 py-1 font-mono tracking-normal">v{version}</span></div>
+						<h1 class="text-5xl font-semibold tracking-tighter sm:text-7xl">Liquid Glass.<br /><span class="text-white/50">Make it yours.</span></h1>
+						<p class="mt-6 max-w-2xl text-lg leading-8 text-white/60">A little depth. A clear purpose. Explore three surfaces, adjust the glass, and copy the code into your project.</p>
+						<a href="#playground" class="focus-ring mt-7 inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-medium text-black transition hover:bg-primary/90">Try the playground ↓</a>
+					</header>
+					<section aria-labelledby="liquid-glass-install-heading" class="mb-14 grid gap-5 rounded-2xl border border-white/15 p-6">
+						<div class="flex flex-wrap items-center justify-between gap-3"><h2 id="liquid-glass-install-heading" class="text-sm font-medium">Start with one package.</h2><a href="https://www.npmjs.com/package/@rawr-labs/liquid-glass#readme" target="_blank" rel="noreferrer" class="focus-ring text-sm text-white/60 hover:text-white">Read the README ↗</a></div>
+						<pre tabindex="0" aria-label="Installation command" class="focus-ring m-0 overflow-x-auto text-sm leading-7 text-white"><code>pnpm add @rawr-labs/liquid-glass</code></pre>
+						<p class="text-sm leading-6 text-white/50">Real SVG backdrop refraction runs in Chromium-based browsers that support URL filters. Other browser engines use the library's frosted blur and tint fallback.</p>
+					</section>
+					<section id="playground" aria-labelledby="playground-heading" class="scroll-mt-8">
+						<div class="mb-6"><p class="mb-2 text-xs uppercase tracking-widest text-white/50">01 / Experiment</p><h2 id="playground-heading" class="text-3xl font-semibold tracking-tight">Find your surface.</h2></div>
+						<div class="grid gap-8">
+							<ComponentDemo id="docs-nav-glass" title="Navigation Surface" variant="nav" />
+							<ComponentDemo id="docs-card-glass" title="Card Surface" variant="card" />
+							<ComponentDemo id="docs-button-glass" title="Action" variant="button" />
+						</div>
+					</section>
+					<section class="mt-16 border-t border-white/10 pt-12" aria-labelledby="usage-heading">
+						<p class="mb-2 text-xs uppercase tracking-widest text-white/50">02 / Build</p><h2 id="usage-heading" class="text-3xl font-semibold tracking-tight">From playground to project.</h2>
+						<p class="mt-4 max-w-2xl text-sm leading-7 text-white/60">Open Code examples below any surface and choose your framework. The examples follow your current settings. Save the CSS tab as <code class="text-white">liquid-glass-demo.css</code> beside your HTML, Astro, or React file.</p>
+						<p class="mt-3 max-w-2xl text-sm leading-7 text-white/60">Serve the HTML example over HTTP to load this published package version from the CDN. Astro and React use the installed package. Tailwind requires Tailwind CSS v4 and an entry script importing the package and its styles. TypeScript shows the typed configuration.</p>
+					</section>
+					<section aria-label="How Liquid Glass works" class="mt-10 grid gap-8 md:grid-cols-3">
+						<div><h2 class="text-base font-medium">One core</h2><p class="mt-3 text-sm leading-7 text-white/60">The web component owns physics, SVG setup, resizing, cache keys, fallbacks, and CSS classes.</p></div>
+						<div><h2 class="text-base font-medium">Thin wrappers</h2><p class="mt-3 text-sm leading-7 text-white/60">Astro and React map typed props to custom-element attributes and register the core element.</p></div>
+						<div><h2 class="text-base font-medium">Real displacement</h2><p class="mt-3 text-sm leading-7 text-white/60">Red controls X displacement, green controls Y displacement, and neutral is 128.</p></div>
+					</section>
+				</article>
+			</main>
+			<footer class="border-t border-white/10 px-6 py-8"><div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 text-sm text-white/50"><a href="/" class="focus-ring">Rawr Labs</a><a href="https://www.npmjs.com/package/@rawr-labs/liquid-glass#readme" class="focus-ring hover:text-white">Package documentation ↗</a></div></footer>
+		</div>
+	</body>
+</html>
