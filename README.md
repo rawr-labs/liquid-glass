@@ -5,7 +5,7 @@ Liquid glass surface primitives for the web platform, Astro, and React. The fram
 ## Installation
 
 ```sh
-pnpm add @rawr-labs/liquid-glass@0.3.3
+pnpm add @rawr-labs/liquid-glass@0.3.4
 ```
 
 Real SVG backdrop refraction runs in Chromium-based browsers that support URL filters. Other engines receive a blur and tint fallback. Blur itself requires browser support for CSS `backdrop-filter`. Always place content above the empty glass layer so text and controls stay sharp.
@@ -100,9 +100,9 @@ Save this as `index.html`, save the CSS above beside it as `liquid-glass-demo.cs
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Liquid Glass</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rawr-labs/liquid-glass@0.3.3/dist/components/liquid-glass/core/liquid-glass.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rawr-labs/liquid-glass@0.3.4/dist/components/liquid-glass/core/liquid-glass.css" />
   <link rel="stylesheet" href="./liquid-glass-demo.css" />
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@rawr-labs/liquid-glass@0.3.3/dist/index.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@rawr-labs/liquid-glass@0.3.4/dist/index.js"></script>
 </head>
 <body>
   <section class="demo">
